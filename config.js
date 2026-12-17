@@ -8,6 +8,7 @@ window.PORTFOLIO_CONFIG = {
   socials: {
     GitHub: "https://github.com/Hemang17-HGM",
     LinkedIn: "https://www.linkedin.com/in/hemang-makhare-63395337b/",
-    YouTube: "https://www.youtube.com/@MidnightGrind-h17"
+    YouTube: "https://www.youtube.com/@MidnightGrind-h17",
+    Discord: "https://discord.com/app"
   }
 };
