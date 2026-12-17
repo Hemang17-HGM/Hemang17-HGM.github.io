@@ -1,5 +1,5 @@
 /*
-  HEMONGUS.exe — public profile settings.
+  HEMANG.exe — public profile settings.
   Only add links and details you are comfortable sharing publicly.
 */
 window.PORTFOLIO_CONFIG = {

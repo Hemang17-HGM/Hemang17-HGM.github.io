@@ -2,6 +2,7 @@
   "use strict";
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+  document.documentElement.classList.add("js-ready");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Short, polished loading reveal.
@@ -9,6 +10,9 @@
   const loaderBar = $("#loaderBar");
   const loaderText = $("#loaderText");
   if (preloader) {
+    const forceHidePreloader = () => { preloader.classList.add("loaded"); setTimeout(() => preloader.remove(), 800); };
+    window.addEventListener("load", () => setTimeout(forceHidePreloader, 700), { once: true });
+    setTimeout(forceHidePreloader, 2600);
     if (reduceMotion) preloader.remove();
     else {
       let progress = 0;
@@ -28,7 +32,8 @@
     }
   }
 
-  $("#year").textContent = new Date().getFullYear();
+  const yearNode = $("#year");
+  if (yearNode) yearNode.textContent = new Date().getFullYear();
 
   // Typewriter roles.
   const typed = $("#typedRole");
