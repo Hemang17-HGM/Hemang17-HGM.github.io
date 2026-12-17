@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b0a">
+  <meta name="description" content="HEMONGUS.exe — developer portfolio, projects, skills and learning journey.">
+  <meta property="og:title" content="HEMONGUS.exe — Digital Portfolio">
+  <meta property="og:description" content="Building, breaking, learning, improving. Explore my projects and journey.">
+  <meta property="og:type" content="website">
+  <title>HEMONGUS.exe — Digital Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="boot-screen" id="bootScreen" aria-label="Website startup animation">
+    <div class="boot-card">
+      <div class="boot-mark">H<span>_</span></div>
+      <p class="boot-kicker">INITIALIZING PERSONAL SYSTEM</p>
+      <div class="boot-log" id="bootLog" aria-live="polite">[  OK  ] Loading interface...</div>
+      <div class="boot-track"><span id="bootProgress"></span></div>
+      <button class="boot-skip" id="skipBoot" type="button">SKIP INTRO ↗</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="HEMONGUS.exe home"><span class="brand-symbol">H<span>_</span></span><span>HEMONGUS<span class="muted">.exe</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav" id="navMenu" aria-label="Main navigation">
+      <a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#projects">PROJECTS</a><a href="#milestones">MILESTONES</a><a href="#connect">CONNECT</a>
+    </nav>
+    <a class="top-cta" href="#connect">LET'S CONNECT <span>↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero section-wrap" id="home">
+      <div class="hero-grid"></div>
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="status-dot"></span> AVAILABLE FOR LEARNING & COLLABORATION</div>
+        <p class="hero-pre">HELLO, WORLD. I'M</p>
+        <h1 id="heroName">HEMONGUS<span class="accent">.</span></h1>
+        <div class="role-line"><span class="prompt">&gt;</span> <span id="typedRole">Developer in progress</span><span class="cursor">▌</span></div>
+        <p class="hero-desc">I build things, explore how technology works, and turn curiosity into projects. This is my corner of the internet — a live log of what I'm learning and creating.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#projects">EXPLORE PROJECTS <span>↘</span></a><a class="btn btn-ghost" href="#about">WHO AM I? <span>↘</span></a></div>
+        <div class="hero-meta"><span><i></i> INDIA · IST</span><span>STATUS: <b>LEARNING / BUILDING</b></span></div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="core-card">
+          <div class="core-top"><span>SYS://PROFILE</span><span class="live-tag">● ONLINE</span></div>
+          <div class="core-avatar">H<span>_</span></div>
+          <div class="core-title">DIGITAL<br><strong>CRAFTSMAN</strong></div>
+          <div class="core-rule"></div>
+          <div class="core-stats"><div><b>01</b><small>CURIOUS MIND</small></div><div><b>∞</b><small>THINGS TO BUILD</small></div></div>
+          <div class="core-bottom"><span>EST. 2026</span><span>NO LIMITS.EXE</span></div>
+        </div>
+        <div class="float-chip chip-a">[ curiosity.exe ]</div><div class="float-chip chip-b">01001000 01001001</div>
+      </div>
+      <div class="hero-scroll"><span></span> SCROLL TO EXPLORE</div>
+    </section>
+
+    <section class="section-wrap intro-section" id="about">
+      <div class="section-heading reveal"><span class="section-index">01 / ABOUT</span><h2>Curiosity is my <em>starting point.</em></h2></div>
+      <div class="about-grid">
+        <div class="about-copy reveal"><p class="large-copy">I'm a student and aspiring developer exploring the world of software, web technology, and cybersecurity.</p><p>I enjoy learning by building: writing code, experimenting with ideas, solving problems, and improving projects one step at a time. I'm still early in the journey — and that's exactly what makes it exciting.</p><p class="muted-copy">This portfolio is a work in progress, just like the person behind it.</p></div>
+        <div class="about-terminal reveal"><div class="terminal-bar"><span class="dots"><i></i><i></i><i></i></span><span>about_me.txt</span><span>—</span></div><div class="terminal-body"><p><span class="term-green">const</span> <span class="term-blue">developer</span> = {</p><p class="indent">mindset: <b>"learn by building"</b>,</p><p class="indent">interests: [<b>"software"</b>, <b>"cybersecurity"</b>, <b>"web"</b>],</p><p class="indent">currently: <b>"leveling up"</b>,</p><p class="indent">mission: <b>"make useful things"</b></p><p>};</p><p class="term-comment">// Always curious. Always improving.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="skills">
+      <div class="section-heading reveal"><span class="section-index">02 / SKILLS</span><h2>Tools in my <em>toolbox.</em></h2><p class="section-sub">A snapshot of what I'm exploring. No fake skill percentages — just honest progress.</p></div>
+      <div class="skill-grid" id="skillGrid">
+        <article class="skill-card reveal"><span class="skill-icon">⌘</span><h3>PROGRAMMING</h3><p>Python · C · Java</p><span class="skill-level">LEARNING BY BUILDING</span></article>
+        <article class="skill-card reveal"><span class="skill-icon">⌁</span><h3>WEB DEVELOPMENT</h3><p>HTML · CSS · JavaScript</p><span class="skill-level">BUILDING FOUNDATIONS</span></article>
+        <article class="skill-card reveal"><span class="skill-icon">◈</span><h3>APP DEVELOPMENT</h3><p>Flutter · Dart · Firebase</p><span class="skill-level">PROJECT EXPERIENCE</span></article>
+        <article class="skill-card reveal"><span class="skill-icon">⌬</span><h3>CYBER & SYSTEMS</h3><p>Networking basics · Linux concepts · Security fundamentals</p><span class="skill-level">EXPLORING ETHICALLY</span></article>
+        <article class="skill-card reveal"><span class="skill-icon">⟁</span><h3>DEVELOPER TOOLS</h3><p>VS Code · Git · GitHub</p><span class="skill-level">IN REGULAR USE</span></article>
+        <article class="skill-card reveal"><span class="skill-icon">☁</span><h3>CLOUD & PLATFORMS</h3><p>Google Cloud · Cloud labs</p><span class="skill-level">HANDS-ON LEARNING</span></article>
+      </div>
+    </section>
+
+    <section class="section-wrap projects-section" id="projects">
+      <div class="section-heading reveal"><span class="section-index">03 / PROJECTS</span><h2>Made with code. <em>Made to learn.</em></h2><p class="section-sub">A few experiments and builds from my learning journey.</p></div>
+      <div class="project-grid" id="projectGrid">
+        <article class="project-card reveal"><div class="project-art art-focusly"><span>FOCUSLY</span><b>◉</b><small>FOCUS BETTER. STUDY SMARTER.</small></div><div class="project-info"><div class="project-tags"><span>FLUTTER</span><span>FIREBASE</span></div><h3>Focusly</h3><p>A study-focused app concept designed around helping people focus and stay organized.</p><a href="project.html?id=focusly" class="text-link">VIEW PROJECT <span>↗</span></a></div></article>
+        <article class="project-card reveal"><div class="project-art art-bot"><span>SWARAJYA MC</span><b>⌁</b><small>COMMUNITY BOT</small></div><div class="project-info"><div class="project-tags"><span>PYTHON</span><span>DISCORD</span></div><h3>Swarajya MC</h3><p>A custom Discord bot project built to experiment with community automation and bot features.</p><a href="project.html?id=swarajya-mc" class="text-link">VIEW PROJECT <span>↗</span></a></div></article>
+        <article class="project-card reveal"><div class="project-art art-lab"><span>PYTHON LAB</span><b>{ }</b><small>SMALL BUILDS · BIG LESSONS</small></div><div class="project-info"><div class="project-tags"><span>PYTHON</span><span>BEGINNER BUILDS</span></div><h3>Python Experiments</h3><p>A collection of small projects including a calculator, tic-tac-toe, password generator, and GUI experiments.</p><a href="project.html?id=python-lab" class="text-link">VIEW PROJECT <span>↗</span></a></div></article>
+      </div>
+      <div class="github-panel reveal"><div><span class="section-index">FROM THE REPOSITORY</span><h3>More builds on GitHub.</h3><p id="githubStatus">Checking public repositories…</p></div><a class="btn btn-ghost" id="githubProfileLink" href="https://github.com/Hemang17-HGM" target="_blank" rel="noopener noreferrer">OPEN GITHUB <span>↗</span></a><div class="repo-grid" id="repoGrid" aria-live="polite"></div></div>
+    </section>
+
+    <section class="section-wrap milestones-section" id="milestones">
+      <div class="section-heading reveal"><span class="section-index">04 / MILESTONES</span><h2>Progress, not <em>perfection.</em></h2><p class="section-sub">Small wins that keep the momentum going.</p></div>
+      <div class="timeline">
+        <article class="milestone reveal"><span class="milestone-mark">01</span><div><span class="milestone-type">CLOUD LEARNING</span><h3>Google Cloud Arcade</h3><p>Completed the Base Camp badge and hands-on cloud learning labs.</p></div><span class="milestone-status">COMPLETED</span></article>
+        <article class="milestone reveal"><span class="milestone-mark">02</span><div><span class="milestone-type">APP DEVELOPMENT</span><h3>Building with Flutter & Firebase</h3><p>Started developing Focusly while learning app structure, authentication, and backend basics.</p></div><span class="milestone-status">IN PROGRESS</span></article>
+        <article class="milestone reveal"><span class="milestone-mark">03</span><div><span class="milestone-type">PROGRAMMING</span><h3>Learning across languages</h3><p>Practicing Python, C, and Java through small programs and hands-on experiments.</p></div><span class="milestone-status">ONGOING</span></article>
+      </div>
+    </section>
+
+    <section class="connect-section" id="connect">
+      <div class="connect-inner section-wrap reveal"><span class="section-index">05 / CONNECT</span><p class="connect-pre">HAVE AN IDEA?</p><h2>Let's build<br><em>something useful.</em></h2><p class="connect-copy">I'm always interested in learning, sharing ideas, and connecting with people who enjoy creating things.</p><div class="social-links" id="socialLinks"></div><p class="connect-foot">NO SPAM. JUST GOOD IDEAS & CODE. <span>↗</span></p></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-symbol">H<span>_</span></span><span>HEMONGUS<span class="muted">.exe</span></span></a><p>DESIGNED & BUILT WITH CURIOSITY <span>© <span id="year"></span></span></p><a href="#home" class="back-top">BACK TO TOP ↑</a></footer>
+
+  <button class="terminal-launch" id="terminalLaunch" aria-label="Open interactive terminal">⌘ <span>TERMINAL</span></button>
+  <section class="terminal-window" id="terminalWindow" aria-label="Interactive portfolio terminal" hidden>
+    <div class="terminal-window-head"><span><i></i> hemongus@web:~</span><button id="terminalClose" aria-label="Close terminal">×</button></div>
+    <div class="terminal-output" id="terminalOutput" aria-live="polite"><p>Welcome to HEMONGUS.exe terminal.</p><p>Type <b>help</b> to see available commands.</p></div>
+    <form id="terminalForm" class="terminal-input-row"><label for="terminalInput">guest@hemongus:~$</label><input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Terminal command"><button type="submit" aria-label="Run command">↵</button></form>
+  </section>
+</body>
+</html>
