@@ -306,3 +306,52 @@ body{min-width:320px;overflow-x:clip}
 @media (max-width: 680px) {
   .discord-handle { font-size: 9px; line-height: 1.9; }
 }
+
+
+/* v7 — certificate cards */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 34px;
+}
+.cert-card {
+  position: relative;
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--line, rgba(156,255,184,.2));
+  background: linear-gradient(145deg, rgba(156,255,184,.055), rgba(255,255,255,.012));
+  overflow: hidden;
+  transition: transform .3s ease, border-color .3s ease, background .3s ease;
+}
+.cert-card::after {
+  content: "";
+  position: absolute;
+  width: 150px; height: 150px;
+  right: -65px; top: -65px;
+  border: 1px solid rgba(156,255,184,.13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgba(156,255,184,.025), 0 0 0 38px rgba(156,255,184,.018);
+  pointer-events: none;
+}
+.cert-card:hover { transform: translateY(-5px); border-color: rgba(156,255,184,.55); }
+.cert-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:30px; }
+.cert-icon { display:grid; place-items:center; width:42px; height:42px; border:1px solid rgba(156,255,184,.35); color:#9cffb8; font-size:22px; }
+.cert-status { color:#9cffb8; font:10px "DM Mono",monospace; letter-spacing:.08em; }
+.cert-kicker { display:block; color:#9cffb8; font:10px "DM Mono",monospace; letter-spacing:.09em; }
+.cert-card h3 { margin:12px 0 9px; font-size:clamp(20px,2.5vw,27px); line-height:1.2; }
+.cert-card > p { min-height:48px; color:var(--muted,#9aa69f); line-height:1.7; font-size:14px; }
+.cert-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin:22px 0; padding-top:15px; border-top:1px solid rgba(156,255,184,.14); color:var(--muted,#9aa69f); font:9px/1.7 "DM Mono",monospace; }
+.cert-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.cert-actions .btn { min-height:44px; font-size:10px; }
+.cert-verify { color:#9cffb8; font:10px "DM Mono",monospace; text-decoration:none; padding:12px 0; }
+.cert-verify:hover { text-decoration:underline; }
+@media (max-width:680px) {
+  .cert-grid { grid-template-columns:minmax(0,1fr); gap:14px; margin-top:24px; }
+  .cert-card { padding:21px; }
+  .cert-top { margin-bottom:23px; }
+  .cert-card > p { min-height:0; }
+  .cert-actions { align-items:stretch; flex-direction:column; }
+  .cert-actions .btn { width:100%; justify-content:space-between; }
+  .cert-verify { padding:8px 0 2px; }
+}

@@ -24,3 +24,7 @@ Edit `config.js`. Only put public profile links there. No email or private conta
 
 ## Phone support
 The layout uses a compact mobile navigation, single-column content cards, touch-friendly controls, and responsive type sizing. No framework or paid hosting is required.
+
+
+## Certificates
+The `certificates/` folder contains the two original Coursera PDF certificates. The Certifications section links to each PDF and its public Coursera verification page. Keep the folder when uploading the site to GitHub Pages.
