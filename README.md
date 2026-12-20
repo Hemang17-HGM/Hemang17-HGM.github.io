@@ -28,3 +28,12 @@ The layout uses a compact mobile navigation, single-column content cards, touch-
 
 ## Certificates
 The `certificates/` folder contains the two original Coursera PDF certificates. The Certifications section links to each PDF and its public Coursera verification page. Keep the folder when uploading the site to GitHub Pages.
+
+
+## Google AI Fundamentals
+The `certificates/` folder also includes:
+- `google-ai-fundamentals-certificate.pdf` — Coursera course certificate
+- `google-ai-fundamentals-badge.pdf` — badge credential PDF
+- `google-ai-fundamentals-badge.webp` — badge artwork preview
+
+The portfolio links to the Coursera course verification page and the Credly badge verification page.
