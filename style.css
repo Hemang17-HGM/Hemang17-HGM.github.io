@@ -318,7 +318,7 @@ body{min-width:320px;overflow-x:clip}
 .badge-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .badge-card{min-width:0;text-decoration:none;color:inherit;border:1px solid #203b2b;background:#09130d;padding:15px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;transition:transform .25s,border-color .25s,background .25s}
 .badge-card:hover{transform:translateY(-5px);border-color:#00e676;background:#0b1b11}
-.badge-card img{width:min(100%,170px);aspect-ratio:1;object-fit:contain;border-radius:50%;background:#eaf1ff}
+.badge-card img{display:block;width:min(100%,170px);height:auto;max-height:190px;aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:0;background:transparent}
 .badge-card span{font:600 10px var(--mono);letter-spacing:.5px;color:#d8e9dc;line-height:1.5}
 .badge-card small{font:8px var(--mono);color:#6f987d;line-height:1.5}
 .cert-list-heading{margin-top:48px}
