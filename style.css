@@ -896,3 +896,33 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
  .work-visual .visual-code,.work-visual .bot-glyph,.work-visual .app-glyph,.work-visual .visual-orbit,.work-visual .bot-rings{animation:none!important}
 }
+
+
+/* === HEMANG.exe / SIGNAL GLITCH UPDATE === */
+.hero h1{position:relative;isolation:isolate;text-shadow:0 0 28px #42e87916}
+.hero h1:before,.hero h1:after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:0}
+.hero h1:before{color:#61f6ff;z-index:-1;animation:signalSliceA 6.8s steps(1,end) infinite}
+.hero h1:after{color:#ff4fd8;z-index:-2;animation:signalSliceB 6.8s steps(1,end) infinite}
+.hero-copy:hover h1:before,.hero-copy:hover h1:after{opacity:.7;animation-duration:1.1s}
+@keyframes signalSliceA{
+  0%,91%,93%,95%,100%{opacity:0;transform:translate(0);clip-path:inset(0 0 100% 0)}
+  92%{opacity:.85;transform:translate(-5px,1px);clip-path:inset(8% 0 68% 0)}
+  94%{opacity:.75;transform:translate(4px,-1px);clip-path:inset(55% 0 25% 0)}
+}
+@keyframes signalSliceB{
+  0%,91%,93%,95%,100%{opacity:0;transform:translate(0);clip-path:inset(100% 0 0 0)}
+  92%{opacity:.75;transform:translate(5px,-1px);clip-path:inset(35% 0 42% 0)}
+  94%{opacity:.8;transform:translate(-4px,1px);clip-path:inset(72% 0 8% 0)}
+}
+.hero-visual:after{content:"";position:absolute;inset:7% 2%;z-index:4;pointer-events:none;opacity:.16;background:repeating-linear-gradient(to bottom,transparent 0 5px,#b7ffd0 6px,transparent 7px 11px);mix-blend-mode:screen;mask-image:linear-gradient(transparent,black 20%,black 80%,transparent);animation:scanDrift 9s linear infinite}
+@keyframes scanDrift{from{transform:translateY(-12%)}to{transform:translateY(12%)}}
+.core-card{overflow:hidden}
+.core-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#b8ffd01a 48%,transparent 64%);transform:translateX(-130%);animation:signalSweep 7s ease-in-out infinite}
+@keyframes signalSweep{0%,65%,100%{transform:translateX(-130%)}82%{transform:translateX(130%)}}
+.btn,.social-link,.top-cta{position:relative;overflow:hidden}
+.btn:after,.social-link:after,.top-cta:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#ffffff24 50%,transparent 65%);transform:translateX(-130%);transition:transform .65s ease}
+.btn:hover:after,.social-link:hover:after,.top-cta:hover:after{transform:translateX(130%)}
+.skill-card,.work-card,.about-panel{isolation:isolate}
+@media(prefers-reduced-motion:reduce){
+ .hero h1:before,.hero h1:after,.hero-visual:after,.core-card:after,.btn:after,.social-link:after,.top-cta:after{animation:none!important;transition:none!important}
+}
