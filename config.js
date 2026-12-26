@@ -9,6 +9,6 @@ window.PORTFOLIO_CONFIG = {
     GitHub: "https://github.com/Hemang17-HGM",
     LinkedIn: "https://www.linkedin.com/in/hemang-makhare-63395337b/",
     YouTube: "https://www.youtube.com/@MidnightGrind-h17",
-    Discord: "https://discord.com/app"
+    Discord: "https://discord.gg/UWWvgqN7y5"
   }
 };
