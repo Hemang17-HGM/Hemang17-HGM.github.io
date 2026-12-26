@@ -119,4 +119,62 @@
       document.documentElement.style.setProperty("--pointer-y", `${event.clientY}px`);
     }, { passive: true });
   }
+
+  // Neon Synth audio console — starts only after an explicit visitor click.
+  const audioToggle = $("#audioToggle");
+  if (audioToggle) {
+    let audioOn = false, audioCtx = null, lastHover = 0;
+    const synth = (freq = 440, duration = 0.12, type = "sine", volume = 0.035, endFreq = null) => {
+      if (!audioOn) return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audioCtx ||= new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + duration);
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + duration + 0.02);
+    };
+    const bootChime = () => {
+      synth(392, .24, "sine", .045, 587);
+      setTimeout(() => synth(587, .28, "triangle", .035, 784), 150);
+      setTimeout(() => synth(784, .42, "sine", .028, 1046), 310);
+    };
+    const speakWelcome = () => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance("System online. Welcome to Hemang dot exe.");
+      utterance.rate = 0.88; utterance.pitch = 0.72; utterance.volume = 0.82;
+      const voices = window.speechSynthesis.getVoices();
+      const voice = voices.find(v => /en/i.test(v.lang) && /Google|Microsoft|English/i.test(v.name)) || voices.find(v => /en/i.test(v.lang));
+      if (voice) utterance.voice = voice;
+      window.speechSynthesis.speak(utterance);
+    };
+    audioToggle.addEventListener("click", () => {
+      audioOn = !audioOn;
+      audioToggle.setAttribute("aria-pressed", String(audioOn));
+      audioToggle.innerHTML = audioOn ? '<span class="audio-led"></span> AUDIO: ON' : '<span class="audio-led"></span> AUDIO: OFF';
+      if (audioOn) {
+        bootChime();
+        setTimeout(speakWelcome, 720);
+      } else if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    });
+    $("a, button").filter(el => el !== audioToggle).forEach(el => {
+      el.addEventListener("mouseenter", () => {
+        if (!audioOn || performance.now() - lastHover < 110) return;
+        lastHover = performance.now();
+        synth(660, .055, "sine", .012, 880);
+      });
+      el.addEventListener("click", () => {
+        if (audioOn) synth(520, .07, "triangle", .018, 360);
+      });
+    });
+  }
+
 })();
