@@ -120,35 +120,96 @@
     }, { passive: true });
   }
 
-  // Neon Synth audio console — starts only after an explicit visitor click.
+  // Neon Synth soundscape — visitor-activated, continuous and fully stoppable.
   const audioToggle = $("#audioToggle");
   if (audioToggle) {
-    let audioOn = false, audioCtx = null, lastHover = 0;
-    const synth = (freq = 440, duration = 0.12, type = "sine", volume = 0.035, endFreq = null) => {
-      if (!audioOn) return;
+    let audioOn = false, audioCtx = null, lastHover = 0, sequenceTimer = null;
+    let padNodes = [], padGain = null;
+    const getAudioContext = () => {
       const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
+      if (!Ctx) return null;
       audioCtx ||= new Ctx();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-      osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + duration);
-      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + 0.018);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + duration + 0.02);
+      return audioCtx;
+    };
+    const synth = (freq = 440, duration = 0.18, type = "sine", volume = 0.012, endFreq = null) => {
+      if (!audioOn) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      if (ctx.state === "suspended") ctx.resume();
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + duration);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + duration + 0.03);
+    };
+    const startSoundscape = () => {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      if (ctx.state === "suspended") ctx.resume();
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 520;
+      filter.Q.value = 0.7;
+      padGain = ctx.createGain();
+      padGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      padGain.gain.linearRampToValueAtTime(0.018, ctx.currentTime + 1.8);
+      filter.connect(padGain);
+      padGain.connect(ctx.destination);
+      [110, 164.81, 220.0].forEach((frequency, index) => {
+        const osc = ctx.createOscillator();
+        const voiceGain = ctx.createGain();
+        osc.type = index === 1 ? "triangle" : "sine";
+        osc.frequency.value = frequency;
+        osc.detune.value = index === 2 ? 7 : -4;
+        voiceGain.gain.value = index === 0 ? 0.42 : 0.16;
+        osc.connect(voiceGain);
+        voiceGain.connect(filter);
+        osc.start();
+        padNodes.push(osc, voiceGain);
+      });
+      // A quiet, repeating 8-note digital arpeggio gives the page a living tech ambience.
+      const notes = [220, 277.18, 329.63, 440, 329.63, 277.18, 392, 329.63];
+      let step = 0;
+      sequenceTimer = window.setInterval(() => {
+        if (!audioOn) return;
+        const note = notes[step++ % notes.length];
+        synth(note, 0.28, step % 4 === 0 ? "triangle" : "sine", 0.0065, note * 1.006);
+      }, 620);
+    };
+    const stopSoundscape = () => {
+      if (sequenceTimer) window.clearInterval(sequenceTimer);
+      sequenceTimer = null;
+      if (padGain && audioCtx) {
+        const now = audioCtx.currentTime;
+        padGain.gain.cancelScheduledValues(now);
+        padGain.gain.setTargetAtTime(0.0001, now, 0.09);
+      }
+      padNodes.forEach(node => {
+        if (node instanceof OscillatorNode) {
+          try { node.stop(audioCtx.currentTime + 0.45); } catch (_) {}
+        }
+      });
+      padNodes = [];
+      if (audioCtx) window.setTimeout(() => {
+        if (!audioOn && audioCtx?.state === "running") audioCtx.suspend();
+      }, 550);
     };
     const bootChime = () => {
-      synth(392, .24, "sine", .045, 587);
-      setTimeout(() => synth(587, .28, "triangle", .035, 784), 150);
-      setTimeout(() => synth(784, .42, "sine", .028, 1046), 310);
+      synth(392, .22, "sine", .025, 587);
+      window.setTimeout(() => synth(587, .25, "triangle", .02, 784), 150);
+      window.setTimeout(() => synth(784, .32, "sine", .018, 1046), 310);
     };
     const speakWelcome = () => {
-      if (!("speechSynthesis" in window)) return;
+      if (!audioOn || !("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance("System online. Welcome to Hemang dot exe.");
-      utterance.rate = 0.88; utterance.pitch = 0.72; utterance.volume = 0.82;
+      utterance.rate = 0.88;
+      utterance.pitch = 0.72;
+      utterance.volume = 0.72;
       const voices = window.speechSynthesis.getVoices();
       const voice = voices.find(v => /en/i.test(v.lang) && /Google|Microsoft|English/i.test(v.name)) || voices.find(v => /en/i.test(v.lang));
       if (voice) utterance.voice = voice;
@@ -157,22 +218,25 @@
     audioToggle.addEventListener("click", () => {
       audioOn = !audioOn;
       audioToggle.setAttribute("aria-pressed", String(audioOn));
+      audioToggle.setAttribute("aria-label", audioOn ? "Disable portfolio sound" : "Enable portfolio sound");
       audioToggle.innerHTML = audioOn ? '<span class="audio-led"></span> AUDIO: ON' : '<span class="audio-led"></span> AUDIO: OFF';
       if (audioOn) {
+        startSoundscape();
         bootChime();
-        setTimeout(speakWelcome, 720);
-      } else if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+        window.setTimeout(speakWelcome, 720);
+      } else {
+        stopSoundscape();
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       }
     });
-    $("a, button").filter(el => el !== audioToggle).forEach(el => {
+    $$(".audio-toggle, a, button").filter(el => el !== audioToggle).forEach(el => {
       el.addEventListener("mouseenter", () => {
-        if (!audioOn || performance.now() - lastHover < 110) return;
+        if (!audioOn || performance.now() - lastHover < 180) return;
         lastHover = performance.now();
-        synth(660, .055, "sine", .012, 880);
+        synth(660, .07, "sine", .007, 880);
       });
       el.addEventListener("click", () => {
-        if (audioOn) synth(520, .07, "triangle", .018, 360);
+        if (audioOn) synth(520, .09, "triangle", .009, 360);
       });
     });
   }
