@@ -926,3 +926,49 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
  .hero h1:before,.hero h1:after,.hero-visual:after,.core-card:after,.btn:after,.social-link:after,.top-cta:after{animation:none!important;transition:none!important}
 }
+
+
+/* === HEMANG.exe / PERFORMANCE + MONOCHROME SIGNAL GLITCH === */
+/* Keep movement on compositor-friendly properties; avoid animated filter/blur work. */
+.work-visual .visual-code,
+.work-visual .bot-glyph,
+.work-visual .app-glyph{
+  animation:projectOrbFloat 6s ease-in-out infinite;
+  will-change:transform;
+}
+.work-visual .visual-orbit,
+.work-visual .bot-rings,
+.orbit-one,.orbit-two,.orbit-three,
+.hero-grid,.hero-visual:after,.core-card:after{
+  will-change:transform;
+  backface-visibility:hidden;
+}
+.hero-visual:after{opacity:.10;animation-duration:16s}
+.core-card:after{animation-duration:10s}
+.ambient{filter:none;opacity:.11;background:radial-gradient(circle,rgba(99,232,255,.20),rgba(154,130,255,.08) 42%,transparent 72%)}
+.hero h1:before,.hero h1:after{color:#fff;text-shadow:0 0 8px rgba(255,255,255,.8)}
+.hero h1:before{animation:monoGlitchA 8.5s steps(1,end) infinite}
+.hero h1:after{color:#000;text-shadow:2px 0 #fff,-2px 0 #fff;animation:monoGlitchB 8.5s steps(1,end) infinite}
+@keyframes monoGlitchA{
+  0%,84%,86%,88%,100%{opacity:0;transform:translate3d(0,0,0);clip-path:inset(0 0 100% 0);filter:none}
+  84.5%{opacity:.95;transform:translate3d(-7px,0,0);clip-path:inset(12% 0 70% 0)}
+  85%{opacity:.8;transform:translate3d(5px,-1px,0);clip-path:inset(48% 0 36% 0)}
+  85.5%{opacity:.9;transform:translate3d(-3px,1px,0);clip-path:inset(76% 0 9% 0)}
+  87%{opacity:.7;transform:translate3d(4px,0,0);clip-path:inset(28% 0 53% 0)}
+}
+@keyframes monoGlitchB{
+  0%,84%,86%,88%,100%{opacity:0;transform:translate3d(0,0,0);clip-path:inset(100% 0 0 0)}
+  84.5%{opacity:.9;transform:translate3d(6px,1px,0);clip-path:inset(58% 0 25% 0)}
+  85%{opacity:.75;transform:translate3d(-5px,0,0);clip-path:inset(16% 0 67% 0)}
+  85.5%{opacity:.85;transform:translate3d(3px,-1px,0);clip-path:inset(68% 0 17% 0)}
+  87%{opacity:.7;transform:translate3d(-4px,0,0);clip-path:inset(39% 0 42% 0)}
+}
+.hero-copy:hover h1:before,.hero-copy:hover h1:after{animation-duration:1.25s}
+@media(max-width:680px){
+  .ambient{opacity:.08}
+  .hero-visual:after{opacity:.06}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero h1:before,.hero h1:after{animation:none!important}
+  .work-visual .visual-code,.work-visual .bot-glyph,.work-visual .app-glyph{animation:none!important}
+}
