@@ -975,7 +975,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 
 /* Audio controls removed: keep legacy selector hidden if cached markup is encountered. */
-.audio-toggle{display:none!important}
 
 
 /* New Google AI for Data Analysis badge tile */
