@@ -972,3 +972,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   .hero h1:before,.hero h1:after{animation:none!important}
   .work-visual .visual-code,.work-visual .bot-glyph,.work-visual .app-glyph{animation:none!important}
 }
+
+
+/* Audio controls removed: keep legacy selector hidden if cached markup is encountered. */
+.audio-toggle{display:none!important}
