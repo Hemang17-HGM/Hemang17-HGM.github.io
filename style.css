@@ -976,3 +976,22 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 /* Audio controls removed: keep legacy selector hidden if cached markup is encountered. */
 .audio-toggle{display:none!important}
+
+
+/* New Google AI for Data Analysis badge tile */
+.badge-art{
+  width:124px;height:124px;display:grid;place-items:center;
+  margin:0 auto 12px;border-radius:50%;
+  color:#4285f4;background:
+    radial-gradient(circle at 50% 48%,#edf4ff 0 58%,transparent 59%),
+    linear-gradient(135deg,#4285f4,#34a9d5 52%,#27b6a8);
+  box-shadow:0 0 0 1px rgba(99,232,255,.28),0 12px 30px rgba(66,133,244,.16);
+  position:relative;
+}
+.badge-art b{
+  font:700 66px/1 Arial,sans-serif;
+  background:conic-gradient(from -40deg,#4285f4 0 24%,#34a853 24% 48%,#fbbc05 48% 72%,#ea4335 72% 88%,#4285f4 88%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.08));
+}
+@media(max-width:680px){.badge-art{width:112px;height:112px}.badge-art b{font-size:60px}}
